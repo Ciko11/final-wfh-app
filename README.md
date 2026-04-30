@@ -1,46 +1,128 @@
-# Getting Started with Create React App
+# 🏠 WFH Attendance App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplikasi Absensi Work From Home berbasis web yang memungkinkan karyawan melakukan absensi dengan capture foto dan lokasi GPS secara real-time.
 
-## Available Scripts
+## 📋 Fitur
 
-In the project directory, you can run:
+- 🔐 Login & autentikasi JWT
+- 📸 Absensi check-in dengan capture foto via webcam
+- 📍 Capture lokasi GPS otomatis saat absensi
+- 🚪 Absensi check-out
+- 📊 Dashboard monitoring absensi (Admin)
+- 👥 Manajemen data karyawan - CRUD (Admin)
+- ⏰ Deteksi keterlambatan otomatis (batas jam 09.00)
 
-### `npm start`
+## 🛠 Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+| Bagian | Teknologi |
+|--------|-----------|
+| Backend | NestJS + TypeScript |
+| ORM | TypeORM |
+| Database | MySQL |
+| Auth | JWT + Passport |
+| Frontend | React.js + TypeScript |
+| HTTP Client | Axios |
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 📁 Struktur Project
 
-### `npm test`
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Cara Menjalankan
 
-### `npm run build`
+### Prasyarat
+- Node.js v18+
+- MySQL / XAMPP
+- npm
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 1. Clone Repository
+```bash
+git clone https://github.com/Ciko11/whp-app.git
+cd whp-app
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 2. Setup Database
+Buat database MySQL:
+```sql
+CREATE DATABASE `wfh-app` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 3. Setup Backend
+```bash
+cd backend
+npm install
+```
 
-### `npm run eject`
+Buat file `.env` di folder `backend/`:
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USERNAME=root
+DB_PASSWORD=
+DB_NAME=wfh-app
+JWT_SECRET=wfh-super-secret-key-2024
+JWT_EXPIRES_IN=24h
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+Jalankan backend:
+```bash
+npm run start:dev
+```
+Backend berjalan di `http://localhost:3000`
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 4. Setup Frontend
+```bash
+cd ../frontend
+npm install
+npm start
+```
+Frontend berjalan di `http://localhost:3001`
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## 🔑 Default Login
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+| Role | Email | Password |
+|------|-------|----------|
+| Admin HRD | admin@wfh.com | admin123 |
+| Karyawan | budi@wfh.com | budi123 |
 
-## Learn More
+> Buat akun admin terlebih dahulu via `POST /auth/register`
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 📡 API Endpoints
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Method | Endpoint | Deskripsi | Auth |
+|--------|----------|-----------|------|
+| POST | /auth/register | Register user | - |
+| POST | /auth/login | Login | - |
+| GET | /auth/profile | Profile user | JWT |
+| GET | /employees | List karyawan | JWT |
+| POST | /employees | Tambah karyawan | Admin |
+| PUT | /employees/:id | Update karyawan | Admin |
+| DELETE | /employees/:id | Hapus karyawan | Admin |
+| POST | /attendance/check-in | Check-in + foto | JWT |
+| POST | /attendance/check-out | Check-out | JWT |
+| GET | /attendance | List absensi | JWT |
+
+## 📸 Screenshot
+
+### Halaman Login
+- Form login dengan email & password
+- Auto redirect ke dashboard sesuai role
+
+### Halaman Absensi (Karyawan)
+- Tampil jam real-time & tanggal
+- Capture lokasi GPS otomatis
+- Webcam untuk foto bukti kerja
+- Status absensi hari ini
+
+### Dashboard Admin
+- Summary total absensi, tepat waktu, terlambat
+- Filter berdasarkan tanggal
+- Tabel lengkap dengan link foto & lokasi Google Maps
+
+### Manajemen Karyawan
+- Tabel data karyawan
+- Form tambah karyawan baru
+- Edit inline data karyawan
+- Hapus karyawan
+
+## 👤 Author
+
+**Ciko** - [GitHub](https://github.com/Ciko11)

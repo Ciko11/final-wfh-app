@@ -1,26 +1,38 @@
 import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import LoginPage from './pages/LoginPage';
+import AbsensiPage from './pages/AbsensiPage';
+import AdminDashboard from './pages/AdminDashboard';
+import KaryawanPage from './pages/KaryawanPage';
+import Navbar from './components/Navbar';
 
-function App() {
+function PrivateRoute({ children, adminOnly = false }: { children: React.ReactNode, adminOnly?: boolean }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" />;
+  if (adminOnly && user.role !== 'admin') return <Navigate to="/absensi" />;
+  return <>{children}</>;
+}
+
+function AppRoutes() {
+  const { user } = useAuth();
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/login" element={!user ? <LoginPage /> : <Navigate to={user.role === 'admin' ? '/admin' : '/absensi'} />} />
+        <Route path="/absensi" element={<PrivateRoute><Navbar /><AbsensiPage /></PrivateRoute>} />
+        <Route path="/admin" element={<PrivateRoute adminOnly><Navbar /><AdminDashboard /></PrivateRoute>} />
+        <Route path="/karyawan" element={<PrivateRoute adminOnly><Navbar /><KaryawanPage /></PrivateRoute>} />
+        <Route path="*" element={<Navigate to="/login" />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <AuthProvider>
+      <AppRoutes />
+    </AuthProvider>
+  );
+}
