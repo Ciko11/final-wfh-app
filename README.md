@@ -1,3 +1,28 @@
+# 🏠 WFH Attendance App
+
+Aplikasi Absensi Work From Home berbasis web yang memungkinkan karyawan melakukan absensi dengan capture foto dan lokasi GPS secara real-time.
+
+## 📋 Fitur
+
+- 🔐 Login & autentikasi JWT
+- 📸 Absensi check-in dengan capture foto via webcam
+- 📍 Capture lokasi GPS otomatis saat absensi
+- 🚪 Absensi check-out
+- 📊 Dashboard monitoring absensi (Admin)
+- 👥 Manajemen data karyawan - CRUD (Admin)
+- ⏰ Deteksi keterlambatan otomatis (batas jam 09.00)
+
+## 🛠 Tech Stack
+
+| Bagian | Teknologi |
+|--------|-----------|
+| Backend | NestJS + TypeScript |
+| ORM | TypeORM |
+| Database | MySQL |
+| Auth | JWT + Passport |
+| Frontend | React.js + TypeScript |
+| HTTP Client | Axios |
+
 ## 🚀 Cara Menjalankan
 
 ### Prasyarat
