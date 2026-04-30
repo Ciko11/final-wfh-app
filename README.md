@@ -100,29 +100,6 @@ Frontend berjalan di `http://localhost:3001`
 | POST | /attendance/check-out | Check-out | JWT |
 | GET | /attendance | List absensi | JWT |
 
-## 📸 Screenshot
-
-### Halaman Login
-- Form login dengan email & password
-- Auto redirect ke dashboard sesuai role
-
-### Halaman Absensi (Karyawan)
-- Tampil jam real-time & tanggal
-- Capture lokasi GPS otomatis
-- Webcam untuk foto bukti kerja
-- Status absensi hari ini
-
-### Dashboard Admin
-- Summary total absensi, tepat waktu, terlambat
-- Filter berdasarkan tanggal
-- Tabel lengkap dengan link foto & lokasi Google Maps
-
-### Manajemen Karyawan
-- Tabel data karyawan
-- Form tambah karyawan baru
-- Edit inline data karyawan
-- Hapus karyawan
-
 ## 👤 Author
 
 **Ciko** - [GitHub](https://github.com/Ciko11)
