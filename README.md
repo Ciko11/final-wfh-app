@@ -1,31 +1,3 @@
-# 🏠 WFH Attendance App
-
-Aplikasi Absensi Work From Home berbasis web yang memungkinkan karyawan melakukan absensi dengan capture foto dan lokasi GPS secara real-time.
-
-## 📋 Fitur
-
-- 🔐 Login & autentikasi JWT
-- 📸 Absensi check-in dengan capture foto via webcam
-- 📍 Capture lokasi GPS otomatis saat absensi
-- 🚪 Absensi check-out
-- 📊 Dashboard monitoring absensi (Admin)
-- 👥 Manajemen data karyawan - CRUD (Admin)
-- ⏰ Deteksi keterlambatan otomatis (batas jam 09.00)
-
-## 🛠 Tech Stack
-
-| Bagian | Teknologi |
-|--------|-----------|
-| Backend | NestJS + TypeScript |
-| ORM | TypeORM |
-| Database | MySQL |
-| Auth | JWT + Passport |
-| Frontend | React.js + TypeScript |
-| HTTP Client | Axios |
-
-## 📁 Struktur Project
-
-
 ## 🚀 Cara Menjalankan
 
 ### Prasyarat
@@ -35,8 +7,8 @@ Aplikasi Absensi Work From Home berbasis web yang memungkinkan karyawan melakuka
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/Ciko11/whp-app.git
-cd whp-app
+git clone https://github.com/Ciko11/final-wfh-app.git
+cd final-wfh-app
 ```
 
 ### 2. Setup Database
@@ -68,7 +40,32 @@ npm run start:dev
 ```
 Backend berjalan di `http://localhost:3000`
 
-### 4. Setup Frontend
+### 4. Jalankan Seeder (Data Awal)
+
+Seeder akan membuat akun admin dan karyawan demo secara otomatis.
+
+Pastikan backend sudah pernah dijalankan minimal sekali agar tabel terbuat, lalu jalankan:
+
+```bash
+cd backend
+npx ts-node src/database/seed.ts
+```
+
+Atau jika sudah ditambahkan di `package.json`:
+```bash
+npm run seed
+```
+
+Seeder akan membuat:
+
+| Role | Email | Password |
+|------|-------|----------|
+| Admin HRD | admin@wfh.com | admin123 |
+| Karyawan Demo | karyawan@wfh.com | karyawan123 |
+
+> Jika akun sudah ada sebelumnya, seeder akan skip dan tidak membuat duplikat.
+
+### 5. Setup Frontend
 ```bash
 cd ../frontend
 npm install
@@ -81,9 +78,7 @@ Frontend berjalan di `http://localhost:3001`
 | Role | Email | Password |
 |------|-------|----------|
 | Admin HRD | admin@wfh.com | admin123 |
-| Karyawan | budi@wfh.com | budi123 |
-
-> Buat akun admin terlebih dahulu via `POST /auth/register`
+| Karyawan | karyawan@wfh.com | karyawan123 |
 
 ## 📡 API Endpoints
 
